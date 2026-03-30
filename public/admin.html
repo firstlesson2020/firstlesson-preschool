@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Dashboard - First Lesson</title>
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <a href="/" class="brand-link">
+                <span class="brand-name">
+                    <span style="color:#FF6B35;">F</span><span style="color:#ec407a;">i</span><span
+                        style="color:#f5a623;">r</span><span style="color:#4db6ac;">s</span><span
+                        style="color:#42a5f5;">t</span>
+                    <span style="color:#7e57c2;"> L</span><span style="color:#FF6B35;">e</span><span
+                        style="color:#ec407a;">s</span><span style="color:#4db6ac;">s</span><span
+                        style="color:#f5a623;">o</span><span style="color:#42a5f5;">n</span>
+                </span>
+                <span class="brand-tagline">- with care, without tears -</span>
+            </a>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h1 class="card-title">Upload Gallery</h1>
+            <p class="card-desc">Choose a category and select files to upload to the website.</p>
+
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <div class="category-selector" id="categoryGrid">
+                        <label class="category-item active">
+                            <input type="radio" name="category" value="photos" checked>
+                            <span class="icon">📸</span>
+                            <span class="label">Photos</span>
+                        </label>
+                        <label class="category-item">
+                            <input type="radio" name="category" value="activities">
+                            <span class="icon">🎨</span>
+                            <span class="label">Activities</span>
+                        </label>
+                        <label class="category-item">
+                            <input type="radio" name="category" value="achievements">
+                            <span class="icon">🏆</span>
+                            <span class="label">Achievements</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="upload-zone" id="dropZone">
+                    <input type="file" id="fileInput" name="files" multiple accept="image/*,video/*,.pdf,.doc,.docx">
+                    <div class="upload-icon">📁</div>
+                    <div class="upload-text">Drop files here or click to browse</div>
+                    <div class="upload-hint">Upload photos, videos, or documents</div>
+                </div>
+
+                <div class="file-list" id="fileList"></div>
+
+                <button type="submit" class="btn-primary" id="uploadBtn" style="display: none;">
+                    Start Upload
+                </button>
+
+                <div class="progress-area" id="uploadProgress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                    <div id="statusMsg"></div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title">Recent Uploads</h2>
+            <p class="card-desc">History of files uploaded during this session.</p>
+            <div id="uploadHistory">
+                <p style="text-align: center; color: var(--text-muted); padding: 16px;">
+                    No files uploaded yet.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/admin.js?v=2"></script>
+    <script>
+        // Simple UI handling for category selection
+        document.getElementById('categoryGrid').addEventListener('change', (e) => {
+            document.querySelectorAll('.category-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            e.target.closest('.category-item').classList.add('active');
+        });
+    </script>
+</body>
+
+</html>

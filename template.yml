@@ -1,0 +1,280 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'First Lesson Preschool - Serverless Admin Upload System'
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: 'The name of your existing S3 bucket'
+    Default: 'preschool-website-795425061672'
+  ExistingDistributionId:
+    Type: String
+    Description: 'Distribution ID of your existing website CloudFront'
+    Default: 'E2JPRG7BLJ71YB'
+
+  AdminEmail:
+    Type: String
+    Description: 'Email address to receive instant enquiry notifications'
+    Default: 'firstlesson2020@gmail.com'
+
+Resources:
+  # Lambda Execution Role
+  LambdaExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: S3AccessPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:GetObject
+                  - s3:ListBucket
+                Resource:
+                  - !Sub 'arn:aws:s3:::${BucketName}'
+                  - !Sub 'arn:aws:s3:::${BucketName}/*'
+        - PolicyName: CloudWatchLogsPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: 'arn:aws:logs:*:*:*'
+        - PolicyName: SNSPublishPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - sns:Publish
+                Resource: !Ref EnquiryNotificationTopic
+
+  # Lambda Function
+  AdminApiFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-AdminApi'
+      Handler: index.handler
+      Role: !GetAtt LambdaExecutionRole.Arn
+      Runtime: nodejs20.x
+      Timeout: 30
+      MemorySize: 128
+      Environment:
+        Variables:
+          AWS_S3_BUCKET_NAME: !Ref BucketName
+          SNS_TOPIC_ARN: !Ref EnquiryNotificationTopic
+      Code:
+        ZipFile: |
+          // Placeholder for the index.js code. 
+          // Note: In actual deployment, you should upload the zipped code including dependencies.
+          exports.handler = async (event) => {
+            return { statusCode: 200, body: JSON.stringify({ message: "Lambda Ready. Please upload full code package." }) };
+          };
+
+  # Cognito User Pool
+  AdminUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub '${AWS::StackName}-AdminPool'
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true
+
+  # SNS Topic for Enquiry Notifications
+  EnquiryNotificationTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: 'enquiry-form-alerts-adminstack'
+      DisplayName: 'Preschool Enquiries'
+
+  # Subscribe Admin Email to SNS Topic
+  AdminEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      Protocol: email
+      TopicArn: !Ref EnquiryNotificationTopic
+      Endpoint: 'firstlesson2020@gmail.com'
+
+  # Cognito User Pool Client
+  AdminUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub '${AWS::StackName}-AdminClient'
+      UserPoolId: !Ref AdminUserPool
+      ExplicitAuthFlows:
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+      GenerateSecret: false
+
+  # HTTP API Gateway
+  MyApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub '${AWS::StackName}-API'
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins:
+          - "*"
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+
+  # Lambda Integration
+  LambdaIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref MyApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt AdminApiFunction.Arn
+      PayloadFormatVersion: '2.0'
+
+  # API Gateway JWT Authorizer
+  ApiAuthorizer:
+    Type: AWS::ApiGatewayV2::Authorizer
+    Properties:
+      Name: CognitoAuthorizer
+      ApiId: !Ref MyApi
+      AuthorizerType: JWT
+      IdentitySource:
+        - "$request.header.Authorization"
+      JwtConfiguration:
+        Audience:
+          - !Ref AdminUserPoolClient
+        Issuer: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${AdminUserPool}"
+
+  # Protected Route: Secure S3 Uploads
+  PresignedUrlRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref MyApi
+      RouteKey: 'POST /api/presigned-url'
+      Target: !Sub 'integrations/${LambdaIntegration}'
+      AuthorizationType: JWT
+      AuthorizerId: !Ref ApiAuthorizer
+
+  # Public Catch-all Route: Enquiry forms, Webhooks, etc.
+  ApiRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref MyApi
+      RouteKey: 'ANY /api/{proxy+}'
+      Target: !Sub 'integrations/${LambdaIntegration}'
+      AuthorizationType: NONE
+
+  # Default Stage
+  ApiStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref MyApi
+      StageName: '$default'
+      AutoDeploy: true
+
+  # Lambda Permission for API Gateway
+  LambdaPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !GetAtt AdminApiFunction.Arn
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${MyApi}/*'
+
+  # Origin Access Control for CloudFront -> S3
+  CloudFrontOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-OAC'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # Bucket Policy to allow BOTH CloudFront distributions to read from S3
+  BucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref BucketName
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowBothCloudFrontDistributions
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub 'arn:aws:s3:::${BucketName}/*'
+            Condition:
+              StringEquals:
+                'AWS:SourceArn':
+                  - !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistribution}'
+                  - !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${ExistingDistributionId}'
+
+  # CloudFront Distribution
+  CloudFrontDistribution:
+    Type: AWS::CloudFront::Distribution
+    DependsOn: CloudFrontOAC
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        Origins:
+          # Origin 1: S3 Bucket (via OAC)
+          - Id: S3Origin
+            DomainName: !Sub '${BucketName}.s3.${AWS::Region}.amazonaws.com'
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+            OriginAccessControlId: !GetAtt CloudFrontOAC.Id
+          # Origin 2: API Gateway
+          - Id: ApiOrigin
+            DomainName: !Sub '${MyApi}.execute-api.${AWS::Region}.amazonaws.com'
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+        DefaultCacheBehavior:
+          TargetOriginId: S3Origin
+          ViewerProtocolPolicy: redirect-to-https
+          ForwardedValues:
+            QueryString: false
+        CacheBehaviors:
+          # Route /api/* requests to API Gateway
+          - PathPattern: '/api/*'
+            TargetOriginId: ApiOrigin
+            ViewerProtocolPolicy: https-only
+            AllowedMethods:
+              - GET
+              - HEAD
+              - OPTIONS
+              - PUT
+              - POST
+              - PATCH
+              - DELETE
+            ForwardedValues:
+              QueryString: true
+              Headers:
+                - Authorization
+                - Content-Type
+
+Outputs:
+  AdminUserPoolId:
+    Description: 'Cognito User Pool ID for Admin'
+    Value: !Ref AdminUserPool
+  AdminUserPoolClientId:
+    Description: 'Cognito User Pool Client ID for Admin'
+    Value: !Ref AdminUserPoolClient
+  CloudFrontURL:
+    Description: 'The URL of your CloudFront distribution'
+    Value: !GetAtt CloudFrontDistribution.DomainName
+  ApiGatewayURL:
+    Value: !Sub 'https://${MyApi}.execute-api.${AWS::Region}.amazonaws.com'
