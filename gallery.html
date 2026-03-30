@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - First Lesson Preschool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="gallery-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Raleway:ital,wght@0,300;0,600;1,300&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="gallery-page">
+
+    <div class="gallery-layout">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="gallery-sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="brand-link">
+                    <span class="brand-name">
+                        <span style="color:#FF6B35;">F</span><span style="color:#ec407a;">i</span><span
+                            style="color:#f5a623;">r</span><span style="color:#4db6ac;">s</span><span
+                            style="color:#42a5f5;">t</span>
+                        <span style="color:#7e57c2;"> L</span><span style="color:#FF6B35;">e</span><span
+                            style="color:#ec407a;">s</span><span style="color:#4db6ac;">s</span><span
+                            style="color:#f5a623;">o</span><span style="color:#42a5f5;">n</span>
+                    </span>
+                    <span class="brand-tagline">- with care, without tears -</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="filter-btn active" data-filter="all">All Moments</button>
+                <button class="filter-btn" data-filter="photos">Photos</button>
+                <button class="filter-btn" data-filter="activities">Activities</button>
+                <button class="filter-btn" data-filter="achievements">Achievements</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="back-home">&larr; Back to Home</a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="gallery-main">
+            <header class="gallery-content-header">
+                <h1 id="galleryTitle">All Moments</h1>
+                <p id="gallerySubtitle">A collection of our most cherished memories and milestones.</p>
+            </header>
+
+            <div id="galleryGrid" class="gallery-grid">
+                <!-- JS will render images here -->
+                <div class="gallery-loader">Loading gallery...</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="gallery-script.js" defer></script>
+</body>
+
+</html>

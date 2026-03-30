@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Lesson Preschool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="brand-link">
+                <span class="brand-name">
+                    <span style="color:#FF6B35;">F</span><span style="color:#ec407a;">i</span><span
+                        style="color:#f5a623;">r</span><span style="color:#4db6ac;">s</span><span
+                        style="color:#42a5f5;">t</span>
+                    <span style="color:#7e57c2;"> L</span><span style="color:#FF6B35;">e</span><span
+                        style="color:#ec407a;">s</span><span style="color:#4db6ac;">s</span><span
+                        style="color:#f5a623;">o</span><span style="color:#42a5f5;">n</span>
+                </span>
+                <span class="brand-tagline">- with care, without tears -</span>
+            </a>
+        </div>
+    </header>
+
+    <section class="hero" id="heroSection">
+        <div class="hero-track">
+            <div class="slide">
+                <div class="slide-bg" style="background-image:url('slide1.jpg')"></div>
+                <div class="overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">First Lesson Presents</span>
+                    <h1>Parents About First Lesson</h1>
+                    <p class="hero-subtitle">Episode 1: Trust & Care</p>
+                    <button class="watch-btn" data-index="0">Watch Now</button>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-bg" style="background-image:url('slide2.jpg')"></div>
+                <div class="overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">Inside the Classroom</span>
+                    <h1>Teachers About First Lesson</h1>
+                    <p class="hero-subtitle">Episode 2: Nurturing Growth</p>
+                    <button class="watch-btn" data-index="1">Watch Now</button>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="slide-bg" style="background-image:url('slide3.jpg')"></div>
+                <div class="overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">Daily Adventures</span>
+                    <h1>Students At First Lesson</h1>
+                    <p class="hero-subtitle">Episode 3: Joy of Discovery</p>
+                    <button class="watch-btn" data-index="2">Watch Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+        </div>
+
+    </section>
+
+    <section class="player" id="playerSection">
+        <a href="#" class="btn-home" id="homeBtn">← Back to Home</a>
+        <div class="player-main">
+            <video id="mainVideo" controls></video>
+            <h2 id="videoTitle"></h2>
+        </div>
+
+        <div class="sidebar">
+            <h3>Watch Next</h3>
+
+            <div class="next-item" data-index="0">
+                <img src="slide1.jpg" alt="Women of First Lesson" class="next-thumb" />
+                <div class="next-info">
+                    <p class="next-title">Parents About First Lesson</p>
+                    <!-- <span class="next-tag">Episode 1</span> -->
+                </div>
+            </div>
+
+            <div class="next-item" data-index="1">
+                <img src="slide2.jpg" alt="For Teachers" class="next-thumb" />
+                <div class="next-info">
+                    <p class="next-title">Teachers About First Lesson</p>
+                    <!-- <span class="next-tag">Episode 2</span> -->
+                </div>
+            </div>
+
+            <div class="next-item" data-index="2">
+                <img src="slide3.jpg" alt="For Students" class="next-thumb" />
+                <div class="next-info">
+                    <p class="next-title">Students About First Lesson</p>
+                    <!-- <span class="next-tag">Episode 3</span> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── HIGHLIGHTS SECTION ───────────────────────────── -->
+    <section class="highlights" id="highlightsSection">
+        <div class="highlights-header">
+            <span class="highlights-eyebrow">Moments of Joy</span>
+            <div class="highlights-title-row">
+                <h2 class="highlights-title">School <span class="hl-accent">Highlights</span></h2>
+                <a href="gallery.html" class="header-view-all">See All Moments ➔</a>
+            </div>
+            <p class="highlights-sub">Glimpses into our daily adventures, creativity, and discoveries.</p>
+        </div>
+
+        <div class="highlights-grid" id="highlightsGrid">
+            <!-- Rendered via script.js -->
+        </div>
+
+        <div class="highlights-footer">
+            <a href="gallery.html" class="btn-gallery">View Full Gallery</a>
+        </div>
+    </section>
+
+    <!-- ── ENQUIRY / APPLY NOW SECTION ───────────────────── -->
+    <section class="enquiry" id="enquirySection">
+        <div class="enquiry-card">
+
+            <!-- LEFT PANEL: dark background with title & contact -->
+            <div class="enquiry-left">
+                <h2 class="enquiry-heading">Start Their Journey</h2>
+                <p class="enquiry-desc">Ready to join our family? Fill out the form and our admissions team will reach
+                    out to schedule a tour and discuss enrollment.</p>
+                <div class="enquiry-contacts">
+                    <div class="enquiry-contact-item">
+                        <span class="enquiry-icon">📞</span>
+                        <span>+1 (555) 000–1234</span>
+                    </div>
+                    <div class="enquiry-contact-item">
+                        <span class="enquiry-icon">✉️</span>
+                        <span>admissions@firstlesson.edu</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: white with form -->
+            <div class="enquiry-right">
+                <form id="enquiryForm" class="enquiry-form">
+                    <div class="form-group">
+                        <label for="userName">Parent Name</label>
+                        <input type="text" id="userName" name="name" placeholder="Enter Your Name" required>
+                        <span id="nameError" class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="userPhone">Phone Number</label>
+                        <input type="tel" id="userPhone" name="phone" placeholder="+91 9000000000" required>
+                        <span id="phoneError" class="error-msg"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="userNote">Enquiry Details</label>
+                        <textarea id="userNote" name="note"
+                            placeholder="Tell us about your child and any questions you have…" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="enquiry-submit-btn">Apply Now</button>
+                </form>
+
+                <!-- Success Message Card (Hidden by default) -->
+                <div id="formSuccess" class="form-success-msg" style="display: none;">
+                    <div class="success-icon">✓</div>
+                    <h3>Application Sent!</h3>
+                    <p>Thank you for reaching out. Our admissions team will contact you within 24 hours to schedule a
+                        visit.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── FEEDBACK SECTION ───────────────────────────── -->
+    <section class="feedback" id="feedbackSection" style="background: var(--bg-deep); position: relative;">
+        <div class="feedback-header">
+            <span class="feedback-eyebrow">Words From Parents</span>
+            <h2 class="feedback-title">Guardian <span class="feedback-accent">Reflections</span></h2>
+            <p class="feedback-sub">What parents are saying about their child's experience at First Lesson.</p>
+        </div>
+
+        <div class="feedback-carousel-container" style="max-width: 1240px; margin: 0 auto; padding: 20px;">
+            <script defer async src='https://cdn.trustindex.io/loader.js?862bb0568627254aec36dad496d'></script>
+        </div>
+
+        <!-- Wavy Divider (Bottom of Feedback / Top of Footer) -->
+        <div class="wavy-divider" style="position: absolute; bottom: -1px; left: 0; z-index: 10;">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none" style="fill: var(--brand-blue);">
+                <path
+                    d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z">
+                </path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ───────────────────────────────────────────── -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <a href="#" class="footer-brand brand-link">
+                    <span class="brand-name">
+                        <span style="color:#FF6B35;">F</span><span style="color:#ec407a;">i</span><span
+                            style="color:#f5a623;">r</span><span style="color:#4db6ac;">s</span><span
+                            style="color:#42a5f5;">t</span>
+                        <span style="color:#7e57c2;"> L</span><span style="color:#FF6B35;">e</span><span
+                            style="color:#ec407a;">s</span><span style="color:#4db6ac;">s</span><span
+                            style="color:#f5a623;">o</span><span style="color:#42a5f5;">n</span>
+                    </span>
+                    <span class="brand-tagline">- with care, without tears -</span>
+                </a>
+                <p>Nurturing curiosity and creativity in every child since 2020. Our mission is to provide a premium
+                    educational environment that feels like home.</p>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4>Contact Us</h4>
+                <p>📍 123 Education Lane, Learning City</p>
+                <p>📞 +91 9000000000</p>
+                <p>✉️ info@firstlessonpreschool.com</p>
+            </div>
+
+            <div class="footer-col links-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Curriculum</a></li>
+                    <li><a href="#">Admissions</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 First Lesson Preschool. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
